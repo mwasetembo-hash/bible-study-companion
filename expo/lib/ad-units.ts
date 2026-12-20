@@ -3,7 +3,7 @@
 export type AdPlatform = "ios" | "android";
 
 export const bannerUnits: Record<AdPlatform, string> = {
-  android: "",
+  android: "ca-app-pub-5677907919465903/6560605383",
   ios: "",
 };
 
