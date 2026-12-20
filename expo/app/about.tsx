@@ -27,7 +27,7 @@ const sections: { title: string; body: string }[] = [
   },
   {
     title: "Your privacy",
-    body: "Bookmarks, highlights, notes, prayers and reading progress are stored on this phone only. Nothing is collected or sent anywhere in this version.",
+    body: "Bookmarks, highlights, notes, prayers and reading progress are stored on this phone only. The Android and iPhone apps show ads from Google AdMob on the Home and Discover screens; Google may use device identifiers and ad data to choose and measure those ads, and asks for your consent where the law requires it. The reader itself carries no ads.",
   },
 ];
 
