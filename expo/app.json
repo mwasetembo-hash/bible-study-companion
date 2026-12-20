@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Bible Study Companion",
+    "name": "HOLY BIBLE",
     "slug": "pf0be891e5dac59e1b074da41350432b8",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "pf0be891e5dac59e1b074da41350432b8",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,10 +28,27 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "delayAppMeasurementInit": true
+        }
+      ]
     ],
     "android": {
-      "package": "app.biblestudycompanion.w5g3wg"
+      "package": "app.biblestudycompanion.w5g3wg",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0E1F3D"
+      }
+    },
+    "splash": {
+      "backgroundColor": "#0E1F3D",
+      "image": "./assets/icon.png",
+      "resizeMode": "contain"
     }
   }
 }

@@ -1,0 +1,61 @@
+{
+  "source": "https://github.com/mwasetembo-hash/holy-bible-study",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Expo app",
+      "outcome": "Import all screens and native/web implementations",
+      "status": "verified",
+      "next_action": "None; home, reader and discover checked in the web preview"
+    },
+    {
+      "capability": "schema",
+      "source": "No remote schema detected",
+      "outcome": "Reader state currently device-local",
+      "status": "not_applicable",
+      "next_action": "Reader state stays on the device, as in the source"
+    },
+    {
+      "capability": "records",
+      "source": "Bundled Bible chapter JSON",
+      "outcome": "Preserve bundled scripture",
+      "status": "verified",
+      "next_action": "None; bundled scripture loads in the reader"
+    },
+    {
+      "capability": "auth",
+      "source": "No accounts detected",
+      "outcome": "No account migration detected",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "external providers",
+      "source": "Speech, notifications, clipboard",
+      "outcome": "Preserve native functionality",
+      "status": "pending",
+      "next_action": "Read-aloud, reminders and clipboard need a check on a real phone"
+    },
+    {
+      "capability": "monetization",
+      "source": "User requested Google AdMob",
+      "outcome": "Add native test ads and consent",
+      "status": "pending",
+      "next_action": "Demo ads wired; needs owner AdMob app IDs and banner unit IDs, then a phone build"
+    },
+    {
+      "capability": "verification",
+      "source": "No checks yet",
+      "outcome": "Exercise reading, search and navigation",
+      "status": "pending",
+      "next_action": "Phone build not yet exercised"
+    },
+    {
+      "capability": "cutover",
+      "source": "New project",
+      "outcome": "New store build required",
+      "status": "blocked",
+      "next_action": "Owner store accounts, AdMob IDs, store listing and AdMob app review"
+    }
+  ]
+}
