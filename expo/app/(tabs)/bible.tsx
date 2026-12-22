@@ -1,9 +1,10 @@
+import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 
 import { Icon, openRef, ScreenTitle, useTabInsets } from "@/components/bible/Parts";
 import { SegmentedControl } from "@/components/native";
-import { type BibleBook, books, chapterKey, TOTAL_CHAPTERS } from "@/lib/bible";
+import { type BibleBook, books, chapterKey, extraBooks, TOTAL_CHAPTERS } from "@/lib/bible";
 import { useBible } from "@/lib/store";
 import { fonts, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -83,7 +84,7 @@ export default function BibleScreen() {
       contentContainerStyle={{ paddingTop: pad.top, paddingBottom: pad.bottom }}
       ListHeaderComponent={
         <View>
-          <ScreenTitle detail={`66 books · ${TOTAL_CHAPTERS.toLocaleString()} chapters · ${state.completed.length} read`}>Bible</ScreenTitle>
+          <ScreenTitle detail={`66 books · ${TOTAL_CHAPTERS.toLocaleString()} chapters · ${state.completed.filter((k) => Number(k.split(":")[0]) <= 66).length} read`}>Bible</ScreenTitle>
           <View className="px-margin pb-item">
             <SegmentedControl
               options={[
@@ -98,6 +99,21 @@ export default function BibleScreen() {
             />
           </View>
         </View>
+      }
+      ListFooterComponent={
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/more-books")}
+          className="mx-margin mt-group min-h-[64px] flex-row items-center gap-item rounded-card bg-card px-inset py-item active:opacity-60"
+        >
+          <View className="flex-1">
+            <Text className="text-foreground" style={{ fontFamily: fonts.serifMedium, fontSize: 21, lineHeight: 26 }}>
+              Removed and forgotten books
+            </Text>
+            <Text className="text-[13px] text-muted-foreground">{extraBooks.length} ancient books outside the 66</Text>
+          </View>
+          <Icon name="chevron.right" size={18} color={c.mutedForeground} />
+        </Pressable>
       }
     />
   );

@@ -14,6 +14,10 @@ const sections: { title: string; body: string }[] = [
     body: "Public domain. 66 books, 1,189 chapters. A small number of verses found in later manuscripts are not part of the ASV text; the reader marks each of them rather than filling them in.",
   },
   {
+    title: "Removed and forgotten books",
+    body: "Tobit, Judith, Esther (Greek), Wisdom of Solomon, Sirach, Baruch, 1–4 Maccabees, 1–2 Esdras, the Prayer of Manasseh, Psalm 151 and Daniel (Greek) are the public-domain World English Bible text from eBible.org (ebible.org/eng-web), unedited. 1 Enoch is R. H. Charles's translation (SPCK, London, 1917), public domain, from Project Gutenberg eBook 77935: the wording is unchanged; section headings and the editor's manuscript signs are left out, verses Charles moved are shown under their own numbers, and where the Ethiopic (E) and Greek (Gg) texts differ both are given. These books are not part of the 66-book Protestant canon; some churches hold some of them as Scripture.",
+  },
+  {
     title: "Other translations",
     body: "The King James Version and translations in other languages are added only once the right to distribute each one has been confirmed.",
   },

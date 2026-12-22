@@ -142,18 +142,39 @@ export const loaders: Record<Version, Loader[]> = {
   ],
 };
 
+/** The other ancient books: one translation each, whatever translation the reader has chosen. */
+const extraLoaders: Partial<Record<number, Loader>> = {
+  101: () => import("../assets/bible/APOC/101.json"),
+  102: () => import("../assets/bible/APOC/102.json"),
+  103: () => import("../assets/bible/APOC/103.json"),
+  104: () => import("../assets/bible/APOC/104.json"),
+  105: () => import("../assets/bible/APOC/105.json"),
+  106: () => import("../assets/bible/APOC/106.json"),
+  107: () => import("../assets/bible/APOC/107.json"),
+  108: () => import("../assets/bible/APOC/108.json"),
+  109: () => import("../assets/bible/APOC/109.json"),
+  110: () => import("../assets/bible/APOC/110.json"),
+  111: () => import("../assets/bible/APOC/111.json"),
+  112: () => import("../assets/bible/APOC/112.json"),
+  113: () => import("../assets/bible/APOC/113.json"),
+  114: () => import("../assets/bible/APOC/114.json"),
+  115: () => import("../assets/bible/APOC/115.json"),
+  116: () => import("../assets/bible/APOC/116.json"),
+};
+
 const cache = new Map<string, BookText>();
 
 /** Loads one book of one translation from the files shipped inside the app; works without a connection. */
 export async function loadBook(version: Version, number: number): Promise<BookText> {
-  const key = `${version}:${number}`;
+  const extra = extraLoaders[number];
+  const key = extra ? `APOC:${number}` : `${version}:${number}`;
   const hit = cache.get(key);
   if (hit) return hit;
-  const loader = loaders[version][number - 1];
+  const loader = extra ?? loaders[version][number - 1];
   if (!loader) throw new Error("Unknown book");
   const mod = (await loader()) as { default?: BookText } & BookText;
   const book = mod.default ?? mod;
-  if (book.number !== number || book.version !== version) throw new Error("Scripture data did not match the requested book.");
+  if (book.number !== number || (!extra && book.version !== version)) throw new Error("Scripture data did not match the requested book.");
   cache.set(key, book);
   return book;
 }

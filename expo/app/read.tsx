@@ -20,7 +20,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/bible/Parts";
 import { HeaderActions } from "@/components/native";
 import { useToast } from "@/components/ui/Toast";
-import { type BibleVerse, bookByNumber, nextChapter, reference, verseKey, versionList, versions, type Version } from "@/lib/bible";
+import { type BibleVerse, bookByNumber, isExtra, nextChapter, reference, sourceName, verseKey, versionList, versions, type Version } from "@/lib/bible";
 import { useAudio } from "@/lib/audio";
 import { loadBook } from "@/lib/bible-load";
 import { tick } from "@/lib/haptics";
@@ -112,7 +112,7 @@ export default function ReadScreen() {
       : chosen.length === 1 || chosen[chosen.length - 1]!.verse - chosen[0]!.verse === chosen.length - 1
         ? reference(book, chapter, chosen[0]!.verse, chosen[chosen.length - 1]!.verse)
         : `${reference(book, chapter)}:${chosen.map((v) => v.verse).join(",")}`;
-  const quote = `${chosen.map((v) => `${chosen.length > 1 ? `${v.verse} ` : ""}${v.text}`).join(" ")}\n${range} (${state.version})`;
+  const quote = `${chosen.map((v) => `${chosen.length > 1 ? `${v.verse} ` : ""}${v.text}`).join(" ")}\n${range} (${isExtra(book) ? sourceName(state.version, book) : state.version})`;
 
   const openCompare = async () => {
     const sets = await Promise.all(
@@ -156,7 +156,8 @@ export default function ReadScreen() {
     },
     { icon: "square.and.arrow.up" as const, android: undefined, label: "Share", run: () => Share.share({ message: quote }).catch(() => {}) },
     { icon: "rectangle.split.2x1" as const, android: "compare_arrows" as const, label: "Compare", run: openCompare },
-  ];
+    // The other ancient books come in one translation, so there is nothing to compare.
+  ].filter((a) => !isExtra(book) || a.label !== "Compare");
 
   const verseStyle = (v: BibleVerse) => {
     const mark = state.annotations[verseKey(book, chapter, v.verse)];
@@ -213,7 +214,7 @@ export default function ReadScreen() {
   const header = (
     <View style={{ paddingHorizontal: 20, paddingTop: full ? insets.top + 12 : 12, paddingBottom: 12 }}>
       <Text style={{ fontSize: 13, fontWeight: "600", letterSpacing: 0.8, textTransform: "uppercase", color: page.gold }}>
-        {versions[state.version]}
+        {sourceName(state.version, book)}
       </Text>
       <Text accessibilityRole="header" style={{ fontFamily: fonts.serifBold, fontSize: 34, lineHeight: 42, color: page.ink }}>
         {info.name} {chapter}
@@ -230,7 +231,7 @@ export default function ReadScreen() {
         <View style={{ height: 2, width: 44, backgroundColor: page.gold }} />
         <Text style={{ marginTop: 12, fontSize: 15, color: page.quiet }}>
           {read ? `${info.name} ${chapter} read.` : `End of ${info.name} ${chapter}.`}
-          {following ? "" : " This is the last chapter of the Bible."}
+          {following ? "" : isExtra(book) ? " This is the last of these books." : " This is the last chapter of the Bible."}
         </Text>
         <View style={{ flexDirection: "row", gap: 12, marginTop: 16 }}>
           {previous ? (
@@ -298,11 +299,15 @@ export default function ReadScreen() {
                 else audio.play(book, chapter, 0);
               },
             },
-            {
-              icon: "character.bubble",
-              label: "Translation",
-              menu: versionList.map((v) => ({ label: `${v === state.version ? "✓ " : ""}${versions[v]}`, onPress: () => update({ version: v }) })),
-            },
+            ...(isExtra(book)
+              ? []
+              : [
+                  {
+                    icon: "character.bubble" as const,
+                    label: "Translation",
+                    menu: versionList.map((v) => ({ label: `${v === state.version ? "✓ " : ""}${versions[v]}`, onPress: () => update({ version: v }) })),
+                  },
+                ]),
             {
               icon: "textformat.size",
               android: "format_size",

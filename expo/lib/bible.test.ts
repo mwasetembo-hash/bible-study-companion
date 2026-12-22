@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { books, dailyReading, findBook, nextChapter, parseReference, TOTAL_CHAPTERS } from "./bible";
+import { books, dailyReading, extraBooks, findBook, nextChapter, parseReference, TOTAL_CHAPTERS } from "./bible";
 import { planDay, plans } from "./content";
 
 describe("canon", () => {
@@ -37,6 +37,21 @@ describe("references", () => {
     expect(nextChapter(40, 1, -1)).toEqual({ book: 39, chapter: 4 });
     expect(nextChapter(66, 22, 1)).toBeNull();
     expect(nextChapter(1, 1, -1)).toBeNull();
+  });
+  test("the removed and forgotten books are complete and stay apart from the 66", () => {
+    const count = (name: string) => extraBooks.find((b) => b.name === name)?.chapterCount;
+    expect(extraBooks.length).toBe(16);
+    expect(count("1 Enoch")).toBe(108);
+    expect(count("Tobit")).toBe(14);
+    expect(count("Judith")).toBe(16);
+    expect(count("Wisdom of Solomon")).toBe(19);
+    expect(count("Sirach")).toBe(51);
+    expect(books.length).toBe(66);
+    expect(TOTAL_CHAPTERS).toBe(1189);
+    expect(parseReference("Enoch 1:9")).toMatchObject({ book: 116, chapter: 1, verse: 9 });
+    expect(nextChapter(116, 108, 1)).toBeNull();
+    expect(nextChapter(101, 1, -1)).toBeNull();
+    expect(nextChapter(101, 14, 1)).toEqual({ book: 102, chapter: 1 });
   });
 });
 

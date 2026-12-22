@@ -1,3 +1,4 @@
+import extraIndex from "../assets/bible/APOC/index.json";
 import index from "../assets/bible/index.json";
 
 export type Version = "WEB" | "ASV";
@@ -26,12 +27,19 @@ export interface Ref {
 }
 
 export const books: BibleBook[] = index;
+/** Ancient books outside the 66: one fixed translation each, numbered from 101 so saved places never collide. */
+export const extraBooks: (BibleBook & { source: string })[] = extraIndex;
+export const isExtra = (book: number) => book > 100;
+/** The translation a chapter is shown in: the reader's choice for the 66 books, the book's own source otherwise. */
+export function sourceName(version: Version, book: number) {
+  return extraBooks.find((b) => b.number === book)?.source ?? versions[version];
+}
 export const versions: Record<Version, string> = { WEB: "World English Bible", ASV: "American Standard Version" };
 export const versionList: Version[] = ["WEB", "ASV"];
 export const TOTAL_CHAPTERS = books.reduce((sum, b) => sum + b.chapterCount, 0);
 
 export function bookByNumber(number: number): BibleBook {
-  return books.find((b) => b.number === number) ?? books[0]!;
+  return books.find((b) => b.number === number) ?? extraBooks.find((b) => b.number === number) ?? books[0]!;
 }
 
 export function reference(book: number, chapter: number, verse?: number, endVerse?: number) {
@@ -42,6 +50,13 @@ export function reference(book: number, chapter: number, verse?: number, endVers
 export function nextChapter(book: number, chapter: number, direction: 1 | -1): { book: number; chapter: number } | null {
   const current = bookByNumber(book);
   const target = chapter + direction;
+  if (isExtra(book)) {
+    // The other ancient books are read one at a time and never run on into the Bible.
+    const i = extraBooks.findIndex((b) => b.number === book);
+    const to = target > current.chapterCount ? extraBooks[i + 1] : target < 1 ? extraBooks[i - 1] : current;
+    if (!to) return null;
+    return { book: to.number, chapter: to === current ? target : direction === 1 ? 1 : to.chapterCount };
+  }
   if (target > current.chapterCount) return book < 66 ? { book: book + 1, chapter: 1 } : null;
   if (target < 1) return book > 1 ? { book: book - 1, chapter: bookByNumber(book - 1).chapterCount } : null;
   return { book, chapter: target };
@@ -71,8 +86,11 @@ export function findBook(query: string): BibleBook | null {
   if (alias) return bookByNumber(alias);
   const exact = books.find((b) => norm(b.name) === n || b.code.toLowerCase() === n);
   if (exact) return exact;
+  const extra = extraBooks.find((b) => norm(b.name) === n || b.code.toLowerCase() === n);
+  if (extra) return extra;
+  if (n === "enoch" || n === "bookofenoch") return bookByNumber(116);
   if (n.length < 3) return null;
-  return books.find((b) => norm(b.name).startsWith(n)) ?? null;
+  return books.find((b) => norm(b.name).startsWith(n)) ?? extraBooks.find((b) => norm(b.name).startsWith(n)) ?? null;
 }
 
 /** Reads "John 3:16", "Psalm 23", "Romans 8:28-30", "1 John 4.8"; null when it is not a valid reference. */

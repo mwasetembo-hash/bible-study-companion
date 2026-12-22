@@ -20,6 +20,8 @@ export default function ProfileScreen() {
 
   const marks = Object.values(state.annotations);
   const count = (pick: "bookmark" | "highlight" | "note") => marks.filter((a) => a[pick]).length;
+  // Chapters of the other ancient books are kept apart from the count of the Bible itself.
+  const bibleRead = state.completed.filter((k) => Number(k.split(":")[0]) <= 66).length;
   const booksDone = books.filter((b) => state.completed.filter((k) => k.startsWith(`${b.number}:`)).length === b.chapterCount).length;
 
   const on = state.reminder.on && permission.allowed;
@@ -38,9 +40,9 @@ export default function ProfileScreen() {
       <ScreenTitle detail="Your reading, kept on this phone">Profile</ScreenTitle>
 
       <View className="mx-margin rounded-card bg-card p-inset">
-        <Meter kind="capacity" label="Bible read" value={state.completed.length} max={TOTAL_CHAPTERS} valueText={`${state.completed.length} of ${TOTAL_CHAPTERS.toLocaleString()} chapters`} color={c.accent} />
+        <Meter kind="capacity" label="Bible read" value={bibleRead} max={TOTAL_CHAPTERS} valueText={`${bibleRead} of ${TOTAL_CHAPTERS.toLocaleString()} chapters`} color={c.accent} />
         <Text className="mt-item text-[15px] text-muted-foreground">
-          {booksDone} of 66 books finished · {Math.round((state.completed.length / TOTAL_CHAPTERS) * 1000) / 10}% of the Bible
+          {booksDone} of 66 books finished · {Math.round((bibleRead / TOTAL_CHAPTERS) * 1000) / 10}% of the Bible
         </Text>
       </View>
 
