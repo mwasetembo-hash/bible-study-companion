@@ -9,3 +9,4 @@
 - [ ] Recorded audio Bible: waits on a licensed recording
 - [ ] Store release (listing, screenshots, signed bundle): waits on the user's Google Play developer account
 - [ ] AdMob: demo banners are wired on Home and Discover; real ads wait on the owner's AdMob app IDs and banner unit IDs, then a store listing and AdMob's app review
+- [ ] Removed and forgotten books: 16 are in (WEB deuterocanon + 1 Enoch, Charles 1917). 2 Enoch, 3 Enoch, Jubilees, Adam and Eve, Jasher, Apocalypse of Abraham, Testaments of the Twelve Patriarchs wait on a complete public-domain source text that can be checked verse by verse

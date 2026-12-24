@@ -9,3 +9,4 @@
 
 - AdMob loads only through `expo/lib/ads.ts` (with its `ads.web.ts` twin, since the package cannot bundle for web); unit IDs live in `expo/lib/ad-units.ts` and app IDs in the plugin entry of `expo/app.json`. Why: the package crashes shells without it and breaks the web bundle.
 - Ads stay out of the reader (`expo/app/read.tsx`). Why: scripture reading is kept uninterrupted.
+- Books outside the 66 live under `expo/assets/bible/APOC/NNN.json`, numbered from 101, listed in `extraBooks` (`expo/lib/bible.ts`) and built only by `expo/scripts/build-apocrypha.py` from the published source files. Why: one fixed sourced translation each, kept out of the canon counts, plans and saved places of the 66.
